@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عبير سلامة الدواهيك | بورتفوليو</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & ROOT ─────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --navy:       #0a1628;
+  --navy-mid:   #112240;
+  --navy-card:  #172a45;
+  --teal:       #0d9488;
+  --teal-light: #2dd4bf;
+  --teal-glow:  rgba(13,148,136,0.18);
+  --gold:       #c8971f;
+  --gold-light: #f0b429;
+  --gold-glow:  rgba(200,151,31,0.15);
+  --white:      #e8f0f8;
+  --muted:      #7a97b8;
+  --border:     rgba(255,255,255,0.07);
+  --ff-head:    'Tajawal', sans-serif;
+  --ff-body:    'Cairo', sans-serif;
+}
+html { scroll-behavior:smooth; }
+body {
+  font-family: var(--ff-body);
+  background: var(--navy);
+  color: var(--white);
+  direction: rtl;
+  overflow-x: hidden;
+}
+::selection { background: var(--teal); color: #fff; }
+
+/* ─── SCROLLBAR ─────────────────────────────────────── */
+::-webkit-scrollbar { width:6px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius:3px; }
+
+/* ─── NOISE TEXTURE OVERLAY ─────────────────────────── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0; pointer-events:none;
+  opacity:0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:128px;
+}
+
+/* ─── NAV ────────────────────────────────────────────── */
+nav {
+  position:fixed; top:0; right:0; left:0; z-index:100;
+  background:rgba(10,22,40,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(200,151,31,0.18);
+  padding:0 6%;
+}
+.nav-inner {
+  display:flex; align-items:center; justify-content:space-between; height:66px;
+}
+.nav-logo {
+  font-family:var(--ff-head); font-size:22px; font-weight:800;
+  background:linear-gradient(135deg,var(--gold-light),var(--teal-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  letter-spacing:1px;
+}
+.nav-links {
+  display:flex; gap:30px; list-style:none;
+}
+.nav-links a {
+  text-decoration:none; font-size:14px; color:var(--muted);
+  transition:color .3s; position:relative; padding-bottom:4px;
+}
+.nav-links a::after {
+  content:''; position:absolute; bottom:0; right:0; left:0;
+  height:1px; background:var(--gold-light); transform:scaleX(0);
+  transition:transform .3s;
+}
+.nav-links a:hover { color:var(--gold-light); }
+.nav-links a:hover::after { transform:scaleX(1); }
+.nav-cta {
+  display:flex; gap:10px;
+}
+.btn {
+  font-family:var(--ff-body); font-size:13px; cursor:pointer;
+  padding:9px 22px; border-radius:8px; transition:all .3s;
+  text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+}
+.btn-teal {
+  background:var(--teal); color:#fff; border:none;
+}
+.btn-teal:hover { background:var(--teal-light); transform:translateY(-1px); }
+.btn-gold {
+  background:transparent; color:var(--gold-light);
+  border:1px solid rgba(200,151,31,0.5);
+}
+.btn-gold:hover { background:rgba(200,151,31,0.12); transform:translateY(-1px); }
+
+/* ─── HERO ───────────────────────────────────────────── */
+#hero {
+  min-height:100vh;
+  display:flex; align-items:center;
+  padding:90px 6% 60px;
+  position:relative; overflow:hidden;
+}
+.hero-bg {
+  position:absolute; inset:0; z-index:0; pointer-events:none;
+}
+.hero-bg-circle {
+  position:absolute; border-radius:50%;
+  filter:blur(90px); opacity:0.18;
+}
+.hero-bg-circle.c1 {
+  width:600px; height:600px; top:-150px; left:-100px;
+  background:radial-gradient(circle,var(--teal),transparent);
+}
+.hero-bg-circle.c2 {
+  width:500px; height:500px; bottom:-100px; right:-80px;
+  background:radial-gradient(circle,var(--gold),transparent);
+}
+/* Geometric map grid lines */
+.hero-bg-grid {
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(13,148,136,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(13,148,136,0.07) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+.hero-inner {
+  position:relative; z-index:1;
+  display:grid; grid-template-columns:1fr auto; gap:60px; align-items:center;
+  width:100%; max-width:1100px; margin:0 auto;
+}
+.hero-text {}
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(200,151,31,0.1); border:1px solid rgba(200,151,31,0.3);
+  color:var(--gold-light); font-size:13px; padding:7px 16px;
+  border-radius:30px; margin-bottom:24px;
+}
+.hero-eyebrow span.dot {
+  width:6px; height:6px; border-radius:50%; background:var(--gold-light);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.4;transform:scale(.8)}
+}
+.hero-name {
+  font-family:var(--ff-head); font-size:clamp(38px,6vw,68px);
+  font-weight:800; line-height:1.1; color:#fff; margin-bottom:10px;
+}
+.hero-name em {
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold-light) 30%,var(--teal-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.hero-role {
+  font-size:clamp(16px,2.2vw,22px); color:var(--teal-light);
+  font-weight:500; margin-bottom:16px; letter-spacing:.5px;
+}
+.hero-desc {
+  font-size:15px; color:var(--muted); line-height:1.9;
+  max-width:540px; margin-bottom:36px;
+}
+.hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+
+.hero-avatar-wrap {
+  position:relative;
+}
+.hero-avatar {
+  width:240px; height:240px; border-radius:50%;
+  background:linear-gradient(135deg,var(--navy-card),var(--navy-mid));
+  border:3px solid transparent;
+  background-clip:padding-box;
+  display:flex; align-items:center; justify-content:center;
+  position:relative;
+}
+.hero-avatar::before {
+  content:'';
+  position:absolute; inset:-3px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--teal));
+  z-index:-1;
+}
+.avatar-initials {
+  font-family:var(--ff-head); font-size:72px; font-weight:900;
+  background:linear-gradient(135deg,var(--gold-light),var(--teal-light));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+/* Orbiting ring */
+.avatar-ring {
+  position:absolute; inset:-20px; border-radius:50%;
+  border:1px dashed rgba(200,151,31,0.3);
+  animation:spin 20s linear infinite;
+}
+.avatar-dot {
+  position:absolute; top:4px; left:50%; transform:translateX(-50%);
+  width:10px; height:10px; border-radius:50%; background:var(--gold-light);
+}
+@keyframes spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+
+/* Stat pills */
+.hero-stats {
+  display:flex; gap:16px; margin-top:36px; flex-wrap:wrap;
+}
+.stat-pill {
+  background:rgba(255,255,255,0.04); border:1px solid var(--border);
+  border-radius:12px; padding:14px 20px; text-align:center;
+  min-width:120px;
+}
+.stat-num {
+  font-family:var(--ff-head); font-size:26px; font-weight:800;
+  color:var(--gold-light); display:block; line-height:1;
+}
+.stat-lbl { font-size:11px; color:var(--muted); margin-top:4px; display:block; }
+
+/* ─── SECTION COMMONS ────────────────────────────────── */
+section { padding:90px 6%; position:relative; z-index:1; }
+.section-header { text-align:center; margin-bottom:56px; }
+.section-sup {
+  font-size:12px; text-transform:uppercase; letter-spacing:3px;
+  color:var(--teal-light); margin-bottom:10px;
+}
+.section-title {
+  font-family:var(--ff-head); font-size:clamp(26px,4vw,40px);
+  font-weight:800; color:#fff;
+}
+.section-title span { color:var(--gold-light); }
+.section-line {
+  width:50px; height:3px; margin:14px auto 0;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  border-radius:2px;
+}
+
+/* ─── ABOUT ──────────────────────────────────────────── */
+#about { background:rgba(17,34,64,0.3); }
+.about-wrap {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:50px; align-items:start; max-width:1000px; margin:0 auto;
+}
+.about-text p {
+  font-size:15px; color:rgba(232,240,248,0.85); line-height:1.95;
+  margin-bottom:18px;
+}
+.info-cards { display:flex; flex-direction:column; gap:12px; }
+.info-card {
+  background:var(--navy-card); border:1px solid var(--border);
+  border-radius:14px; padding:16px 20px;
+  display:flex; align-items:center; gap:14px;
+  transition:border-color .3s, transform .3s;
+}
+.info-card:hover { border-color:rgba(13,148,136,0.4); transform:translateX(-4px); }
+.info-card-icon {
+  width:42px; height:42px; border-radius:10px; flex-shrink:0;
+  background:var(--teal-glow); display:flex; align-items:center;
+  justify-content:center; font-size:20px;
+}
+.info-card-body {}
+.info-card-label { font-size:11px; color:var(--muted); margin-bottom:3px; }
+.info-card-value { font-size:14px; font-weight:600; color:#fff; }
+
+/* ─── SKILLS ─────────────────────────────────────────── */
+#skills {}
+.skills-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+  gap:24px; max-width:1000px; margin:0 auto;
+}
+.skill-card {
+  background:var(--navy-card); border:1px solid var(--border);
+  border-radius:16px; padding:28px;
+  transition:border-color .3s, transform .3s;
+}
+.skill-card:hover { border-color:rgba(200,151,31,0.3); transform:translateY(-4px); }
+.skill-card-head {
+  display:flex; align-items:center; gap:12px; margin-bottom:24px;
+}
+.skill-card-icon {
+  width:44px; height:44px; border-radius:12px; flex-shrink:0;
+  background:var(--gold-glow); border:1px solid rgba(200,151,31,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+}
+.skill-card-title { font-size:16px; font-weight:700; color:#fff; }
+.skill-item { margin-bottom:16px; }
+.skill-row {
+  display:flex; justify-content:space-between;
+  font-size:13px; color:var(--muted); margin-bottom:7px;
+}
+.skill-row strong { color:var(--white); font-weight:500; }
+.skill-track {
+  height:5px; background:rgba(255,255,255,0.06);
+  border-radius:3px; overflow:hidden;
+}
+.skill-fill {
+  height:100%; border-radius:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-light));
+  transition:width 1s ease;
+}
+.skill-fill.gold { background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+
+/* ─── EDUCATION ──────────────────────────────────────── */
+#education { background:rgba(17,34,64,0.3); }
+.edu-timeline {
+  max-width:700px; margin:0 auto; position:relative;
+}
+.edu-timeline::before {
+  content:''; position:absolute; right:21px; top:12px; bottom:12px;
+  width:2px; background:linear-gradient(to bottom,var(--gold),var(--teal));
+  border-radius:2px;
+}
+.edu-item {
+  display:flex; gap:0; padding-right:60px; margin-bottom:32px;
+  position:relative;
+}
+.edu-dot {
+  position:absolute; right:12px; top:20px;
+  width:20px; height:20px; border-radius:50%;
+  background:var(--gold); border:3px solid var(--navy);
+  box-shadow:0 0 0 3px rgba(200,151,31,0.3);
+}
+.edu-card {
+  background:var(--navy-card); border:1px solid var(--border);
+  border-radius:14px; padding:22px 26px; flex:1;
+  transition:border-color .3s;
+}
+.edu-card:hover { border-color:rgba(200,151,31,0.3); }
+.edu-year {
+  font-size:11px; color:var(--teal-light); letter-spacing:2px;
+  text-transform:uppercase; margin-bottom:8px;
+}
+.edu-card h3 {
+  font-size:17px; font-weight:700; color:#fff; margin-bottom:5px;
+}
+.edu-card .edu-inst {
+  font-size:14px; color:var(--muted); margin-bottom:10px;
+}
+.edu-tag {
+  display:inline-block; font-size:11px; padding:4px 12px; border-radius:20px;
+  background:rgba(200,151,31,0.12); border:1px solid rgba(200,151,31,0.25);
+  color:var(--gold-light);
+}
+
+/* ─── PROJECTS ───────────────────────────────────────── */
+#projects {}
+.projects-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:22px; max-width:1060px; margin:0 auto;
+}
+.proj-card {
+  background:var(--navy-card); border:1px solid var(--border);
+  border-radius:16px; padding:26px; cursor:default;
+  transition:all .35s; position:relative; overflow:hidden;
+}
+.proj-card::before {
+  content:''; position:absolute; top:0; right:0; left:0; height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--gold));
+  transform:scaleX(0); transform-origin:right;
+  transition:transform .35s;
+}
+.proj-card:hover { border-color:rgba(13,148,136,0.35); transform:translateY(-6px); }
+.proj-card:hover::before { transform:scaleX(1); }
+.proj-emoji { font-size:34px; margin-bottom:14px; display:block; }
+.proj-tag {
+  font-size:11px; padding:3px 12px; border-radius:20px;
+  background:var(--teal-glow); color:var(--teal-light);
+  border:1px solid rgba(13,148,136,0.25);
+  display:inline-block; margin-bottom:12px;
+}
+.proj-card h3 { font-size:16px; font-weight:700; color:#fff; margin-bottom:10px; }
+.proj-card p { font-size:13px; color:var(--muted); line-height:1.75; }
+
+/* ─── CERTS ──────────────────────────────────────────── */
+#certs { background:rgba(17,34,64,0.3); }
+.certs-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px; max-width:960px; margin:0 auto;
+}
+.cert-card {
+  background:var(--navy-card); border:1px solid var(--border);
+  border-radius:14px; padding:22px;
+  display:flex; flex-direction:column; gap:12px;
+  align-items:flex-start; transition:all .3s;
+}
+.cert-card:hover {
+  border-color:rgba(200,151,31,0.35);
+  transform:translateY(-3px);
+}
+.cert-icon-wrap {
+  width:46px; height:46px; border-radius:12px;
+  background:var(--gold-glow); border:1px solid rgba(200,151,31,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+}
+.cert-title { font-size:14px; font-weight:700; color:#fff; }
+.cert-sub { font-size:12px; color:var(--muted); line-height:1.5; }
+
+/* ─── CONTACT ────────────────────────────────────────── */
+#contact {}
+.contact-grid {
+  display:grid; grid-template-columns:1fr 1.2fr; gap:48px;
+  max-width:980px; margin:0 auto;
+}
+.contact-side h3 {
+  font-family:var(--ff-head); font-size:22px; font-weight:700;
+  color:#fff; margin-bottom:8px;
+}
+.contact-side p { font-size:14px; color:var(--muted); line-height:1.8; margin-bottom:28px; }
+.contact-link {
+  display:flex; align-items:center; gap:14px; padding:14px 18px;
+  background:var(--navy-card); border:1px solid var(--border); border-radius:12px;
+  margin-bottom:12px; text-decoration:none; transition:all .3s;
+}
+.contact-link:hover { border-color:rgba(13,148,136,0.4); transform:translateX(-4px); }
+.c-link-icon {
+  width:38px; height:38px; border-radius:9px; flex-shrink:0;
+  background:var(--teal-glow); border:1px solid rgba(13,148,136,0.2);
+  display:flex; align-items:center; justify-content:center; font-size:18px;
+}
+.c-link-text small { font-size:11px; color:var(--muted); display:block; }
+.c-link-text span { font-size:13px; color:var(--white); font-weight:500; }
+
+.contact-form {}
+.form-title {
+  font-family:var(--ff-head); font-size:20px; font-weight:700;
+  color:#fff; margin-bottom:20px;
+}
+.form-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fgroup { margin-bottom:14px; }
+.fgroup label { display:block; font-size:12px; color:var(--muted); margin-bottom:6px; }
+.fgroup input, .fgroup textarea, .fgroup select {
+  width:100%; background:var(--navy-card); border:1px solid var(--border);
+  border-radius:9px; padding:11px 14px; color:var(--white);
+  font-family:var(--ff-body); font-size:13px; outline:none; direction:rtl;
+  transition:border-color .3s;
+}
+.fgroup input:focus, .fgroup textarea:focus {
+  border-color:var(--teal);
+}
+.fgroup input::placeholder, .fgroup textarea::placeholder { color:var(--muted); }
+.fgroup textarea { resize:vertical; min-height:100px; }
+.btn-submit {
+  width:100%; padding:13px; font-size:15px; font-weight:600;
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  color:#fff; border:none; border-radius:9px; cursor:pointer;
+  font-family:var(--ff-body); transition:opacity .3s, transform .2s;
+}
+.btn-submit:hover { opacity:.88; transform:translateY(-1px); }
+
+/* ─── RESEARCH PROFILES ─────────────────────────────── */
+#research {}
+.research-grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:16px; max-width:900px; margin:0 auto;
+}
+.rp-card {
+  display:flex; align-items:center; gap:0;
+  background:var(--navy-card); border:1px solid var(--border);
+  border-radius:14px; overflow:hidden; text-decoration:none;
+  transition:transform .3s, border-color .3s, box-shadow .3s;
+}
+.rp-card:hover {
+  transform:translateY(-4px);
+  border-color:rgba(240,180,41,0.35);
+  box-shadow:0 8px 28px rgba(0,0,0,0.3);
+}
+.rp-icon-col {
+  width:72px; flex-shrink:0; height:80px;
+  display:flex; align-items:center; justify-content:center;
+}
+.rp-icon-col svg { width:34px; height:34px; }
+.rp-body {
+  flex:1; padding:14px 18px;
+  display:flex; flex-direction:column; align-items:flex-end;
+  border-right:1px solid var(--border);
+}
+.rp-name {
+  font-family:var(--ff-head); font-size:17px; font-weight:700; color:#fff;
+  margin-bottom:4px;
+}
+.rp-url {
+  font-size:11px; color:var(--muted); direction:ltr; text-align:left;
+  word-break:break-all; line-height:1.5;
+}
+.rp-dot {
+  width:14px; height:14px; border-radius:50%;
+  background:var(--gold-light); flex-shrink:0; margin:0 14px;
+  box-shadow:0 0 0 4px rgba(240,180,41,0.18);
+}
+
+/* ─── DOWNLOADS ──────────────────────────────────────── */
+#downloads { background:rgba(17,34,64,0.3); }
+.downloads-grid {
+  display:grid; grid-template-columns:repeat(2,1fr);
+  gap:18px; max-width:900px; margin:0 auto;
+}
+.dl-card {
+  background:var(--white);
+  border-radius:14px; overflow:hidden;
+  display:flex; align-items:stretch;
+  box-shadow:0 4px 24px rgba(0,0,0,0.25);
+  cursor:pointer; transition:transform .3s, box-shadow .3s;
+  text-decoration:none;
+}
+.dl-card:hover { transform:translateY(-4px); box-shadow:0 10px 32px rgba(0,0,0,0.35); }
+.dl-icon-col {
+  width:110px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.dl-icon-col svg { width:44px; height:44px; opacity:.85; }
+.dl-body {
+  flex:1; padding:20px 22px; display:flex;
+  flex-direction:column; justify-content:center; align-items:flex-end;
+}
+.dl-title { font-family:var(--ff-head); font-size:20px; font-weight:700; color:#1a1a2e; margin-bottom:5px; }
+.dl-sub { font-size:13px; color:#888; letter-spacing:.5px; }
+.dl-dot {
+  width:16px; height:16px; border-radius:50%;
+  background:var(--gold-light); flex-shrink:0; margin-left:16px; align-self:center;
+  box-shadow:0 0 0 4px rgba(240,180,41,0.2);
+}
+
+/* ─── FOOTER ─────────────────────────────────────────── */
+footer {
+  background:var(--navy);
+  border-top:1px solid rgba(200,151,31,0.12);
+  text-align:center; padding:30px 6%;
+  font-size:13px; color:var(--muted);
+}
+footer strong { color:var(--gold-light); }
+
+/* ─── MOBILE ─────────────────────────────────────────── */
+@media(max-width:900px) {
+  .nav-links { display:none; }
+  .hero-inner { grid-template-columns:1fr; }
+  .hero-avatar-wrap { display:none; }
+  .about-wrap { grid-template-columns:1fr; }
+  .contact-grid { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  section { padding:60px 5%; }
+  .hero-stats { gap:10px; }
+  .stat-pill { min-width:90px; padding:12px; }
+}
+
+/* ─── ANIMATE ON SCROLL ──────────────────────────────── */
+.reveal {
+  opacity:0; transform:translateY(28px);
+  transition:opacity .7s ease, transform .7s ease;
+}
+.reveal.visible { opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">عبير الدواهيك</div>
+    <ul class="nav-links">
+      <li><a href="#about">عن الباحثة</a></li>
+      <li><a href="#skills">المهارات</a></li>
+      <li><a href="#education">التعليم</a></li>
+      <li><a href="#projects">المشاريع</a></li>
+      <li><a href="#certs">الشهادات</a></li>
+      <li><a href="#downloads">الوثائق</a></li>
+      <li><a href="#research">البحث</a></li>
+      <li><a href="#contact">التواصل</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-gold">تواصلي معي</a>
+      <a href="#" class="btn btn-teal" onclick="return false">⬇ السيرة الذاتية</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-bg-circle c1"></div>
+    <div class="hero-bg-circle c2"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        طالبة بكالوريوس — الجامعة الأردنية
+      </div>
+      <h1 class="hero-name">
+        عبير سلامة<br><em>الدواهيك</em>
+      </h1>
+      <div class="hero-role">باحثة في الجغرافيا البشرية والمكانية</div>
+      <p class="hero-desc">
+        طالبة في قسم الجغرافيا، كلية الآداب بالجامعة الأردنية — عمّان، الأردن.
+        متخصصة في التحليل المكاني وتقنيات GIS والجغرافيا البشرية،
+        مع شغف حقيقي بفهم أنماط الاستيطان البشري والتنمية الإقليمية.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-teal" style="font-size:15px;padding:12px 28px">استعرضي مشاريعي</a>
+        <a href="#contact" class="btn btn-gold" style="font-size:15px;padding:12px 28px">تواصلي معي</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <span class="stat-num">4+</span>
+          <span class="stat-lbl">مشاريع أكاديمية</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">GIS</span>
+          <span class="stat-lbl">تقنيات جغرافية</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-num">UJ</span>
+          <span class="stat-lbl">الجامعة الأردنية</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-avatar-wrap">
+      <div class="hero-avatar">
+        <div class="avatar-ring">
+          <div class="avatar-dot"></div>
+        </div>
+        <div class="avatar-initials">ع</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ═════════════════════════════════════════════ -->
+<section id="about">
+  <div class="section-header reveal">
+    <div class="section-sup">نبذة شخصية</div>
+    <h2 class="section-title">عن <span>الباحثة</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-wrap">
+    <div class="about-text reveal">
+      <p>
+        أنا عبير سلامة الدواهيك، طالبة في مرحلة البكالوريوس في قسم الجغرافيا بكلية الآداب، الجامعة الأردنية. أمتلك اهتماماً عميقاً بدراسة الأنماط المكانية وتحليل العلاقة بين الإنسان وبيئته الجغرافية.
+      </p>
+      <p>
+        أؤمن بأن الجغرافيا ليست مجرد دراسة الخرائط، بل هي أداة قوية لفهم التحولات الاجتماعية والاقتصادية وصياغة حلول التنمية المستدامة. أسعى دائماً إلى تطبيق المعرفة الأكاديمية على قضايا المجتمع الأردني والإقليمي.
+      </p>
+      <p>
+        أتطلع إلى التخرج والعمل في مجال التخطيط الإقليمي أو البحث الأكاديمي الجغرافي، مع تطوير مهاراتي في تقنيات نظم المعلومات الجغرافية والاستشعار عن بُعد.
+      </p>
+    </div>
+    <div class="info-cards reveal">
+      <div class="info-card">
+        <div class="info-card-icon">👤</div>
+        <div class="info-card-body">
+          <div class="info-card-label">الاسم الكامل</div>
+          <div class="info-card-value">عبير سلامة الدواهيك</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🎓</div>
+        <div class="info-card-body">
+          <div class="info-card-label">الدرجة العلمية</div>
+          <div class="info-card-value">بكالوريوس في الجغرافيا</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🏛️</div>
+        <div class="info-card-body">
+          <div class="info-card-label">الكلية</div>
+          <div class="info-card-value">كلية الآداب</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🏫</div>
+        <div class="info-card-body">
+          <div class="info-card-label">الجامعة</div>
+          <div class="info-card-value">الجامعة الأردنية</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📍</div>
+        <div class="info-card-body">
+          <div class="info-card-label">الموقع</div>
+          <div class="info-card-value">عمّان، المملكة الأردنية الهاشمية</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">📚</div>
+        <div class="info-card-body">
+          <div class="info-card-label">حالة التخرج</div>
+          <div class="info-card-value">متوقع التخرج قريباً</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SKILLS ════════════════════════════════════════════ -->
+<section id="skills">
+  <div class="section-header reveal">
+    <div class="section-sup">الكفاءات والخبرات</div>
+    <h2 class="section-title">المهارات <span>الأكاديمية</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-card-head">
+        <div class="skill-card-icon">🗺️</div>
+        <div class="skill-card-title">مهارات جغرافية</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>نظم المعلومات الجغرافية GIS</strong><span>85%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>التحليل المكاني</strong><span>80%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>الاستشعار عن بُعد</strong><span>72%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:72%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>رسم الخرائط الرقمية</strong><span>78%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:78%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-head">
+        <div class="skill-card-icon">📊</div>
+        <div class="skill-card-title">البحث والتحليل</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>البحث الميداني</strong><span>90%</span></div>
+        <div class="skill-track"><div class="skill-fill gold" style="width:90%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>كتابة التقارير الأكاديمية</strong><span>88%</span></div>
+        <div class="skill-track"><div class="skill-fill gold" style="width:88%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>تحليل البيانات الإحصائية</strong><span>75%</span></div>
+        <div class="skill-track"><div class="skill-fill gold" style="width:75%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>الجغرافيا البشرية التطبيقية</strong><span>85%</span></div>
+        <div class="skill-track"><div class="skill-fill gold" style="width:85%"></div></div>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-card-head">
+        <div class="skill-card-icon">💻</div>
+        <div class="skill-card-title">المهارات التقنية</div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>ArcGIS / QGIS</strong><span>80%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>Google Earth Pro</strong><span>87%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:87%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>Microsoft Office Suite</strong><span>92%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:92%"></div></div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-row"><strong>تحليل الصور الفضائية</strong><span>68%</span></div>
+        <div class="skill-track"><div class="skill-fill" style="width:68%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EDUCATION ═════════════════════════════════════════ -->
+<section id="education">
+  <div class="section-header reveal">
+    <div class="section-sup">المسيرة الدراسية</div>
+    <h2 class="section-title">التعليم <span>الأكاديمي</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-timeline">
+    <div class="edu-item reveal">
+      <div class="edu-dot"></div>
+      <div class="edu-card">
+        <div class="edu-year">2020 — متوقع التخرج</div>
+        <h3>بكالوريوس في الجغرافيا</h3>
+        <div class="edu-inst">كلية الآداب — قسم الجغرافيا | الجامعة الأردنية، عمّان</div>
+        <div class="edu-tag">🎓 قيد الدراسة — توقع التخرج قريباً</div>
+      </div>
+    </div>
+    <div class="edu-item reveal">
+      <div class="edu-dot" style="background:var(--teal);box-shadow:0 0 0 3px rgba(13,148,136,0.3)"></div>
+      <div class="edu-card">
+        <div class="edu-year">قبل 2020</div>
+        <h3>شهادة الثانوية العامة (التوجيهي)</h3>
+        <div class="edu-inst">المملكة الأردنية الهاشمية</div>
+        <div class="edu-tag" style="background:rgba(13,148,136,0.12);border-color:rgba(13,148,136,0.25);color:var(--teal-light)">✅ مكتملة</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROJECTS ══════════════════════════════════════════ -->
+<section id="projects">
+  <div class="section-header reveal">
+    <div class="section-sup">الأعمال الأكاديمية</div>
+    <h2 class="section-title">المشاريع <span>البحثية</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card reveal">
+      <span class="proj-emoji">🏙️</span>
+      <div class="proj-tag">تحليل مكاني</div>
+      <h3>التوسع العمراني في عمّان</h3>
+      <p>دراسة مكانية تحليلية لأنماط النمو العمراني في العاصمة الأردنية باستخدام صور الأقمار الاصطناعية وبيانات GIS خلال فترة 2000–2020، مع تقييم أثرها على الأراضي الزراعية المحيطة.</p>
+    </div>
+    <div class="proj-card reveal">
+      <span class="proj-emoji">🏥</span>
+      <div class="proj-tag">جغرافيا الخدمات</div>
+      <h3>توزيع الخدمات الصحية في عمّان</h3>
+      <p>بحث ميداني يرصد التوزيع الجغرافي للمرافق الصحية في محافظة عمّان ويقيّم إمكانية الوصول إليها وفق المعطيات الديموغرافية والاجتماعية، مع خرائط تحليلية تفصيلية.</p>
+    </div>
+    <div class="proj-card reveal">
+      <span class="proj-emoji">💧</span>
+      <div class="proj-tag">جغرافيا الموارد</div>
+      <h3>شح المياه والتوزع السكاني</h3>
+      <p>بحث يستكشف العلاقة بين ندرة الموارد المائية وأنماط الاستيطان في منطقة البادية الأردنية، موظِّفاً مناهج الجغرافيا البشرية والبيئية المتكاملة.</p>
+    </div>
+    <div class="proj-card reveal">
+      <span class="proj-emoji">🌾</span>
+      <div class="proj-tag">استخدام الأراضي</div>
+      <h3>تقييم استخدامات الأراضي في وادي الأردن</h3>
+      <p>تحليل تغيرات أنماط استخدام الأراضي الزراعية في وادي الأردن باستخدام تقنيات الاستشعار عن بُعد، ورصد الأثر البيئي للتحولات على المنظومة الإيكولوجية.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CERTIFICATES ══════════════════════════════════════ -->
+<section id="certs">
+  <div class="section-header reveal">
+    <div class="section-sup">التطوير المهني</div>
+    <h2 class="section-title">الشهادات <span>والدورات</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="certs-grid">
+    <div class="cert-card reveal">
+      <div class="cert-icon-wrap">🗺️</div>
+      <div class="cert-title">أساسيات ArcGIS</div>
+      <div class="cert-sub">دورة تدريبية في نظم المعلومات الجغرافية وتطبيقاتها التحليلية</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon-wrap">🛰️</div>
+      <div class="cert-title">الاستشعار عن بُعد التطبيقي</div>
+      <div class="cert-sub">تحليل وتفسير الصور الفضائية ومنتجات الأقمار الاصطناعية</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon-wrap">📝</div>
+      <div class="cert-title">مهارات البحث العلمي</div>
+      <div class="cert-sub">منهجية البحث الأكاديمي والكتابة العلمية المتقدمة</div>
+    </div>
+    <div class="cert-card reveal">
+      <div class="cert-icon-wrap">💻</div>
+      <div class="cert-title">Office الاحترافي</div>
+      <div class="cert-sub">حزمة Microsoft Office المتقدمة: Word, Excel, PowerPoint</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DOWNLOADS ════════════════════════════════════════ -->
+<section id="downloads">
+  <div class="section-header reveal">
+    <div class="section-sup">الملفات الرسمية</div>
+    <h2 class="section-title">تحميل <span>الوثائق</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="downloads-grid">
+
+    <!-- السيرة الذاتية -->
+    <a href="#" class="dl-card reveal" onclick="return false">
+      <div class="dl-icon-col" style="background:#0d1b2e">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="6" width="28" height="36" rx="3" stroke="#e8f0f8" stroke-width="2.5"/>
+          <line x1="16" y1="16" x2="32" y2="16" stroke="#e8f0f8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="16" y1="22" x2="32" y2="22" stroke="#e8f0f8" stroke-width="2" stroke-linecap="round"/>
+          <line x1="16" y1="28" x2="26" y2="28" stroke="#e8f0f8" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="dl-body">
+        <div class="dl-title">السيرة الذاتية</div>
+        <div class="dl-sub">CV — PDF</div>
+      </div>
+      <div class="dl-dot"></div>
+    </a>
+
+    <!-- كشف العلامات -->
+    <a href="#" class="dl-card reveal" onclick="return false">
+      <div class="dl-icon-col" style="background:#0d3320">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 8L32 14V20C32 28 27 34 24 36C21 34 16 28 16 20V14L24 8Z" stroke="#e8f0f8" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M20 22l3 3 6-6" stroke="#e8f0f8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="dl-body">
+        <div class="dl-title">كشف العلامات</div>
+        <div class="dl-sub">Transcript — PDF</div>
+      </div>
+      <div class="dl-dot"></div>
+    </a>
+
+    <!-- الشهادات -->
+    <a href="#" class="dl-card reveal" onclick="return false">
+      <div class="dl-icon-col" style="background:#3b1a5c">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="10" width="32" height="24" rx="3" stroke="#e8f0f8" stroke-width="2.5"/>
+          <path d="M24 34v4M20 38h8" stroke="#e8f0f8" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="24" cy="22" r="5" stroke="#e8f0f8" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="dl-body">
+        <div class="dl-title">الشهادات</div>
+        <div class="dl-sub">Certificates — PDF</div>
+      </div>
+      <div class="dl-dot"></div>
+    </a>
+
+    <!-- شهادات التقدير -->
+    <a href="#" class="dl-card reveal" onclick="return false">
+      <div class="dl-icon-col" style="background:#6b2d0a">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 10l2.8 8.6H36l-7.4 5.4 2.8 8.6L24 27.2l-7.4 5.4 2.8-8.6L12 18.6h9.2z" stroke="#e8f0f8" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M18 36l6 4 6-4" stroke="#e8f0f8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="dl-body">
+        <div class="dl-title">شهادات التقدير</div>
+        <div class="dl-sub">Appreciation — PDF</div>
+      </div>
+      <div class="dl-dot"></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ══ RESEARCH PROFILES ════════════════════════════════ -->
+<section id="research">
+  <div class="section-header reveal">
+    <div class="section-sup">الحضور البحثي الرقمي</div>
+    <h2 class="section-title">الملفات <span>الأكاديمية</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="research-grid">
+
+    <!-- Google Scholar -->
+    <a href="https://scholar.google.com/citations?user=YiZLvUUAAAAJ&hl=en" target="_blank" class="rp-card reveal">
+      <div class="rp-icon-col" style="background:#1a3a5c">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="20" r="10" stroke="#4285F4" stroke-width="2.5"/>
+          <path d="M12 44c0-6.627 5.373-12 12-12s12 5.373 12 12" stroke="#4285F4" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 10V4M18 6l6-4 6 4" stroke="#FBBC05" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="rp-body">
+        <div class="rp-name">Google Scholar</div>
+        <div class="rp-url">scholar.google.com/citations?user=YiZLvUUAAAAJ</div>
+      </div>
+      <div class="rp-dot"></div>
+    </a>
+
+    <!-- Scopus -->
+    <a href="https://www.scopus.com/authid/detail.uri?authorId=58540557600" target="_blank" class="rp-card reveal">
+      <div class="rp-icon-col" style="background:#0d2a1a">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="8" y="12" width="32" height="24" rx="4" stroke="#e9530e" stroke-width="2.5"/>
+          <path d="M16 24h16M16 19h10M16 29h12" stroke="#e9530e" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="rp-body">
+        <div class="rp-name">Scopus</div>
+        <div class="rp-url">scopus.com/authid/detail.uri?authorId=58540557600</div>
+      </div>
+      <div class="rp-dot"></div>
+    </a>
+
+    <!-- ResearchGate -->
+    <a href="https://www.researchgate.net/profile/Deefallah-Alshorman" target="_blank" class="rp-card reveal">
+      <div class="rp-icon-col" style="background:#002233">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="14" stroke="#00d2ff" stroke-width="2.5"/>
+          <path d="M18 18h7a5 5 0 010 10h-7V18z" stroke="#00d2ff" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M25 28l5 5" stroke="#00d2ff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="rp-body">
+        <div class="rp-name">Research Gate</div>
+        <div class="rp-url">researchgate.net/profile/Deefallah-Alshorman</div>
+      </div>
+      <div class="rp-dot"></div>
+    </a>
+
+    <!-- ORCID -->
+    <a href="https://orcid.org/0000-0002-2404-8418" target="_blank" class="rp-card reveal">
+      <div class="rp-icon-col" style="background:#1a2e10">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="24" cy="24" r="14" stroke="#a6ce39" stroke-width="2.5"/>
+          <circle cx="20" cy="16" r="2" fill="#a6ce39"/>
+          <path d="M20 20v12" stroke="#a6ce39" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M24 20h4a4 4 0 010 8h-4V20z" stroke="#a6ce39" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="rp-body">
+        <div class="rp-name">ORCID ID</div>
+        <div class="rp-url">orcid.org/0000-0002-2404-8418</div>
+      </div>
+      <div class="rp-dot"></div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ══ CONTACT ═══════════════════════════════════════════ -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-sup">هل تريد التواصل؟</div>
+    <h2 class="section-title">تواصلي <span>معي</span></h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-side reveal">
+      <h3>دعنا نتحدث</h3>
+      <p>
+        سواء كنت مهتماً بالتعاون الأكاديمي، أو لديك فرصة عمل أو تدريب في مجال الجغرافيا والتخطيط، يسعدني سماعك.
+      </p>
+      <a href="/cdn-cgi/l/email-protection#117073747463517469707c617d743f727e7c" class="contact-link">
+        <div class="c-link-icon">📧</div>
+        <div class="c-link-text">
+          <small>البريد الإلكتروني</small>
+          <span><span class="__cf_email__" data-cfemail="0a6b686f6f78246e6b7d6b626f616f624a6f726b677a666f24696567">[email&#160;protected]</span></span>
+        </div>
+      </a>
+      <a href="#" class="contact-link" onclick="return false">
+        <div class="c-link-icon">📍</div>
+        <div class="c-link-text">
+          <small>الموقع</small>
+          <span>عمّان، المملكة الأردنية الهاشمية</span>
+        </div>
+      </a>
+      <a href="#" class="contact-link" onclick="return false">
+        <div class="c-link-icon">🔗</div>
+        <div class="c-link-text">
+          <small>LinkedIn</small>
+          <span>linkedin.com/in/abeer-dawahekeh</span>
+        </div>
+      </a>
+      <a href="#" class="contact-link" onclick="return false">
+        <div class="c-link-icon">🏫</div>
+        <div class="c-link-text">
+          <small>الجامعة</small>
+          <span>الجامعة الأردنية — كلية الآداب</span>
+        </div>
+      </a>
+    </div>
+    <div class="contact-form reveal">
+      <div class="form-title">أرسلي رسالة</div>
+      <form action="https://formspree.io/f/xaqlkdoa" method="POST">
+        <div class="form-row">
+          <div class="fgroup">
+            <label>الاسم الكامل</label>
+            <input type="text" name="name" placeholder="اسمك" required>
+          </div>
+          <div class="fgroup">
+            <label>البريد الإلكتروني</label>
+            <input type="email" name="email" placeholder="بريدك" required>
+          </div>
+        </div>
+        <div class="fgroup">
+          <label>الموضوع</label>
+          <input type="text" name="subject" placeholder="موضوع رسالتك">
+        </div>
+        <div class="fgroup">
+          <label>الرسالة</label>
+          <textarea name="message" placeholder="اكتب رسالتك هنا..." required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">إرسال الرسالة ✉️</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ════════════════════════════════════════════ -->
+<footer>
+  <p>صُمِّم بعناية واحترافية — <strong>عبير سلامة الدواهيك</strong></p>
+  <p style="margin-top:6px;font-size:12px;color:#4a6080">قسم الجغرافيا · كلية الآداب · الجامعة الأردنية · عمّان، الأردن | © 2025</p>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+/* Scroll reveal */
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+/* Smooth nav scroll */
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth'}); }
+  });
+});
+
+/* Nav hide on scroll */
+let lastY = 0;
+const nav = document.querySelector('nav'
